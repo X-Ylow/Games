@@ -9,11 +9,12 @@
         body
         {
             background-image: url(images/Circles.png);
-            background-repeat: no-repeat;
+            background-repeat: repeat;
             background-attachment: fixed;
             background-size: 100%;
         }
     </style>
+    <link rel = "icon" href = "images/LogoHeadTitle.png">
     <link rel="stylesheet" href = "style.css">
 </head>
 <body>
@@ -23,17 +24,19 @@
             <ul>
                 <li><a href="#">Evan Plessis</a></li>
                 <li><a href="#travaux">Experiences Pro</a></li>
+                <li><a href="#diplome">Diplômes</a></li>
                 <li><a href="#scratch">Scratch</a></li>
                 <li><a href="#unity">Unity</a></li>
                 <li><a href="#etude">Etudes</a></li>
+                <li><a href="#hobbies">Hobbies</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
         <div class = "flex-container">
             <img height = "400px" width = "300px"src = "images/msword.webp">
             <div class = "text-container">
-                <h1>Hello !</h1>
-                <p>Je m'appelle Evan,j'ai 17 ans et je suis actuellement en Terminale au lycée <strong>Alcide d'Orbigny</strong> à Bouaye. Je suis un passionné d'<strong>Informatique</strong>. Je code depuis l'âge de 11 ans lorsqu'en Mathématiques je découvre le logiciel <strong>Scratch</strong>, qui devient rapidement mon premier logiciel de programmation de jeux. Je me suis plus tard mis au code en <strong>Python</strong> puis en <strong>C#</strong> avec <strong>Unity</strong>. Depuis, la place de l'informatique dans ma vie a pris tout son sens et j'aimerai en faire mon futur métier.</p>
+                <h1><strong>CV</strong></h1>
+                <p>Je m'appelle Evan,j'ai 17 ans et je suis actuellement en Terminale au lycée <strong>Alcide d'Orbigny</strong> à Bouaye. Je suis passionné d'<strong>Informatique</strong>. Je code depuis l'âge de 11 ans lorsqu'en Mathématiques je découvre le logiciel <strong>Scratch</strong>, qui devient rapidement mon premier logiciel de programmation de jeux. Je me suis plus tard mis au code en <strong>Python</strong> puis en <strong>C#</strong> avec <strong>Unity</strong>. Depuis, la place de l'informatique dans ma vie a pris tout son sens et j'aimerai en faire mon futur métier.</p>
                 <a href = "#scratch" class = "cta-button">Mes Projets Scratch</a>
                 <a href = "#unity" class = "cta-button">Mes projets Unity</a>
             </div>
@@ -54,7 +57,7 @@
             <img width = "250px" height="250px" src = "images/LogoHackerScreen.png">
         </div>
     </section>
-    <section>
+    <section id = "diplome">
         <h2>Diplômes</h2>
         <div class = flex-container>
             <div class = "text-container">
@@ -97,7 +100,7 @@
                 </div>
                 <div class = "card">
                     <h3>Memento mori</h3>
-                    <p>Dans ce jeu, vous incarnez un paladin courageux venu pour éradiquer le mal. Malheureusement vous périzzez et vous vous rentrouvez dans le monde des morts... Parviendrez vous a retourner à la surface pour réparer les erreurs que vous avez commises ?</p>
+                    <p>Dans ce jeu, vous incarnez un paladin courageux venu pour éradiquer le mal. Malheureusement vous périssez et vous vous rentrouvez dans le monde des morts... Parviendrez vous a retourner à la surface pour réparer les erreurs que vous avez commises ?</p>
                     <img src = "images/MementoMori2.png">
                     <p>Lien de téléchargement ci-dessous</p>
                     <a href = "https://drive.google.com/file/d/1X9lz49-vfe-7nCn_esb8fqOTyVXayM1r/view?usp=sharing" download>
@@ -135,6 +138,16 @@
                 </a>
                 <p>A cause de nombreux bugs durant le Build du projet, il n'est pas disponible en téléchargement.</p>
             </div>
+            <div class = "card">
+                    <h3>Rewind</h3>
+                    <p>C'est un jeu où vous incarnez un robot conçu pour traverser un portail temporel et l'entreprise vous ayant conçue teste vos limites. Un FPS dynamique à la première personne vous réservant des surprises.</p>
+                    <img src = "images/Rewind2.png">
+                    <p>Lien de téléchargement ci-dessous</p>
+                    <a href = "https://drive.google.com/file/d/16DC62VKOTYlppGKFaoa6jox4pTQ3V1Gu/view?usp=drive_link" download>
+                        <div class = "cta-button">Télécharger le ZIP</div>
+                    </a>
+                    <p>Utilisez "ZQSD" pour bouger, ESPACE pour sauter, CTRL pour glisser,E pour attrapper mes objets et déplacer les caisses, F pour l'épée, Clic droit et gauche pour les armes et enfin X pour le grapin si vous voyez un drone.(Jeu BETA)</p>
+                </div>
         </div>
     </section>
     <section>
@@ -181,12 +194,53 @@
             <img height = "300px" src = "images/LogoHeadScreen.png"></a>
             <div class = "info">
                 <p>evan.plessis@icloud.com</p>
-                <p>07 85 01 09 61</p>
-                <p>9 impasse C.C. de Laujadrière</p>
+
                 <p>44640 Cheix-en-retz</p>
                 <p>Permis B</p>
             </div> 
         </div>
     </section>
+    <script>
+        const wrapper = document.querySelector(".wrapper");
+        const slider = document.querySelector("section#unity")
+
+        let scrollSpeed = 1;
+        let isPaused = false;
+
+        function autoScroll() {
+            if (!isPaused) {
+                wrapper.scrollLeft += scrollSpeed;
+            
+                if (wrapper.scrollLeft >= wrapper.scrollWidth - wrapper.clientWidth - 1) {
+                    wrapper.scrollLeft = 0;
+
+                    behavior: "smooth"
+                }
+            }
+            requestAnimationFrame(autoScroll);
+        }
+
+        autoScroll();
+
+        slider.addEventListener("mouseenter", () => {
+            isPaused = true;
+        
+            // Retour au début en douceur
+            wrapper.scrollTo({
+                left: 0,
+                behavior: "smooth"
+            });
+        
+            // Activer le snap
+            wrapper.style.scrollSnapType = "x mandatory";
+        });
+
+        slider.addEventListener("mouseleave", () => {
+            isPaused = false;
+        
+            // Désactiver le snap
+            wrapper.style.scrollSnapType = "none";
+        });
+    </script>
 </body>
 </html>

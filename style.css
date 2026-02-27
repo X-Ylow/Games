@@ -8,6 +8,7 @@
     --primary-color: #ffffff13;
     --color-1: #ffffff13;
     --color-2: #ffffff48;
+    --slideHovered: false;
 }
 
 * {
@@ -25,8 +26,6 @@ html {
 body{
     padding: 1em;
     background-color:var(--base-color) ;
-    
-    
 }
 
 
@@ -94,12 +93,12 @@ header img{
 }
 
 h1{
-    font-size: 2.5em;
+    font-size: 3em;
 }
 
 .text-container p{
     margin: .75em 0 1em 0;
-    font-size: 1.1em;
+    font-size: 1.25em;
 }
 
 .cta-button{
@@ -221,30 +220,61 @@ section#scratch{
     filter:blur(1.5rem)
 }
 
-
-.wrapper{
-    position:relative;
-    margin: 0 auto;
-    display: flex;
-    gap: 20px;
-    width: 100%;
-    overflow-x: scroll;
-    scroll-snap-type: x mandatory;
+@keyframes spin {
+	from {translate: 0;}
+    to {translate: -50%;}
 }
 
 
+.wrapper{
+    position:relative;
+    
+    margin: 0 auto;
+    display: flex;
+    gap: 20px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: none;
+
+}
+
+
+::-webkit-scrollbar-track {
+    
+    background-color: none;
+}
+
+::-webkit-scrollbar {
+    
+    height: 10px;
+    background-color: none;
+}
+
+::-webkit-scrollbar-thumb {
+    
+    background-color: #7c7d7e;
+    border-radius: 3px;
+}
+
 
 .card{
+    
     scroll-snap-align: center;
     box-sizing: border-box;
     padding: 20px 50px;
+    
     flex-shrink: 0;
     width: 100%;
     background-color:var(--color-1);
     border-radius: 14px;
     text-align: center;
+    
+    
 
 }
+
 .card img{
     margin: auto auto;
     width : 100%;
@@ -273,12 +303,14 @@ details{
 }
 
 details summary{
+    cursor: pointer;
     padding: 1em;
     font-size: 1.7em;
 }
 
 details p{
     padding: 0 2em 2em 2em;
+    cursor: pointer;
     margin-top: 1em;
     font-size: 1.25em;
 }
